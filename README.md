@@ -2,7 +2,7 @@
 
 [![skills.sh](https://skills.sh/b/amitse/skills)](https://skills.sh/amitse/skills)
 
-Minimal, agent-agnostic skills repository.
+This repository holds agent skills with instructions in `AGENTS.md` and no tool-specific config folders.
 
 ## Install
 
@@ -16,11 +16,11 @@ npx skills add amitse/skills
 
 ### User-invoked
 
-- **[use-skill](./skills/use-skill/SKILL.md)**: Fetch the latest version of an external skill by repo keyword or URL, cache it ephemerally in `~/.agent-skills-cache/`, and run it on demand.
+- **[use-skill](./skills/use-skill/SKILL.md).** Fetches the latest commit of an external skill from GitHub by keyword or URL, caches it in `~/.agent-skills-cache/`, and runs it for the current task.
 
 ## Usage
 
-Invoke `use-skill` explicitly (it sets `disable-model-invocation: true` so it never auto-triggers):
+`use-skill` sets `disable-model-invocation: true`, so agents never load it on their own. Invoke it by name with a source keyword, a GitHub URL, or a skills.sh URL:
 
 ```text
 /use-skill matt grill-me
@@ -28,4 +28,6 @@ Invoke `use-skill` explicitly (it sets `disable-model-invocation: true` so it ne
 /use-skill https://skills.sh/addyosmani/agent-skills/debugging-and-error-recovery
 ```
 
-`~/.agent-skills-cache/` is an ephemeral cache: each run hard-resets and cleans the cached repo to the latest remote commit before reading any skill.
+When a request does not match a keyword in the `Sources` table or a pasted URL, `use-skill` searches skills.sh with `npx skills find` and asks you to confirm the repository before fetching it.
+
+Each run resets `~/.agent-skills-cache/<owner>/<repo>` to the remote `HEAD` with `git fetch`, `git reset --hard`, and `git clean -fd` before reading any skill. Downloaded skill files stay in that cache directory.
