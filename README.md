@@ -16,4 +16,4 @@ npx skills add amitse/skills
 
 ### User-invoked
 
-- **[use-skill](./skills/use-skill/SKILL.md)**: Fetch the latest version of a skill from GitHub or skills.sh by catalog key or URL, save it to `~/.agent-skills-cache/`, and run it on demand.
+- **[use-skill](./skills/use-skill/SKILL.md)**: Fetch the latest version of an external skill by repo keyword or URL, cache it in `~/.agent-skills-cache/`, and run it on demand.
