@@ -10,7 +10,7 @@ Run an external skill on demand from its latest GitHub commit without installing
 
 ## Steps
 
-1. **Resolve the repo.** Treat the Sources table as the primary source of truth: match any keyword in the user's request (case-insensitive), or extract `<owner>/<repo>` plus optional `<ref>` and subpath from a GitHub or `skills.sh` URL (default ref is `HEAD`). If neither matches, search GitHub or `skills.sh` for the repo; for any fallback search result, show the repo URL and get user confirmation before continuing.
+1. **Resolve the repo.** Treat the Sources table as the primary source of truth: match any keyword in the user's request (case-insensitive), or extract `<owner>/<repo>` plus optional `<ref>` and subpath from a GitHub or `skills.sh` URL (default ref is `HEAD`). If neither matches, run `npx -y skills@latest find <query>` (add `--owner <owner>` when known) for discovery only (never run `npx skills add`). Pick top high-install or reputable `<owner>/<repo>@<skill>` candidates, show the repo URL and install count, and get user confirmation before continuing to Step 2.
 2. **Sync to latest.** Use `<home>/.agent-skills-cache/<owner>/<repo>` with shell-appropriate paths and quoting. Always sync to the target ref before reading any file:
    - Existing folder: run `git -C <cache> fetch --depth 1 origin <ref>`, then `git -C <cache> reset --hard FETCH_HEAD`, then `git -C <cache> clean -fd`.
    - New folder: run `git clone --depth 1 https://github.com/<owner>/<repo>.git <cache>` (and fetch/reset to `<ref>` when not `HEAD`).
@@ -23,5 +23,5 @@ Run an external skill on demand from its latest GitHub commit without installing
 | Keywords | Source |
 | --- | --- |
 | `matt`, `pocock`, `mattpocock` | `mattpocock/skills` |
-| `pstack`, `poetato`, `lauren` | `cursor/plugins` (`pstack/`) |
+| `pstack`, `poteto`, `lauren` | `cursor/plugins` (`pstack/`) |
 | `addy`, `osmani`, `addyosmani` | `addyosmani/agent-skills` |
