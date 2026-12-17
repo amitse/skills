@@ -33,7 +33,7 @@ npx skills add amitse/skills
 /use-skill --trust matt grill-me
 ```
 
-`use-skill` fetches the skill with the latest `npx skills use`, which downloads it to a temporary folder and checks skills.sh security audits. Any audit findings are shown to you, even with `--trust`, and need your approval. By default, an independent read-only subagent then reviews the fetched skill and its supporting files as untrusted data, and you approve them before your agent follows them. If a separate reviewer is unavailable, it stops for you to review the files yourself. The review runs every time, is advisory, and may miss malicious behavior. A leading `--trust` explicitly skips review and approval.
+`use-skill` fetches the skill with the latest `npx skills use`, which downloads it to a temporary folder and checks skills.sh security audits. By default, an independent read-only subagent then reviews the fetched skill and its supporting files as untrusted data. You get one approval prompt per `/use-skill` call that shows the source, any skills.sh audit findings, and the review, and it covers the rest of that task. With `--trust`, you are asked only if skills.sh flags the skill. If a separate reviewer is unavailable, it stops for you to review the files yourself. The review runs once per call, is advisory, and may miss malicious behavior.
 
 When a request does not match a keyword in the `Sources` table or a pasted URL, search [skills.sh](https://skills.sh/) and provide a repo or skill URL; `use-skill` does not run `npx skills find`.
 
