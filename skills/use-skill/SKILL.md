@@ -25,3 +25,4 @@ Run an external skill on demand from its latest GitHub commit without installing
 | `matt`, `pocock`, `mattpocock` | `mattpocock/skills` |
 | `pstack`, `poteto`, `lauren` | `cursor/plugins` (`pstack/`) |
 | `addy`, `osmani`, `addyosmani` | `addyosmani/agent-skills` |
+| `anti algorithm`, `anti-algorithm`, `antialgorithm`, `anti algo`, `!algo` | `mankidev/antialgorithm` |
