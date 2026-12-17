@@ -20,7 +20,7 @@ npx skills add amitse/skills
 
 ## Security warning
 
-`use-skill` is intentionally unsafe. It fetches third-party skills from GitHub at their latest commit and lets your agent follow them as instructions, with no pinning, review, or sandboxing. Audits from Gen Agent Trust Hub and Snyk on skills.sh rate it high or critical risk for remote instruction execution, indirect prompt injection, external downloads, and a persistent local cache. Those findings are accurate and expected for what this skill does. Only use it with sources you trust, and only in environments where a misbehaving skill cannot reach secrets or production systems.
+`use-skill` is intentionally risky. It fetches third-party skills from GitHub at their latest commit and, after an advisory review and your approval, lets your agent follow them as instructions. The review is not a sandbox or a guarantee, and `--trust` skips it. Audits from Gen Agent Trust Hub and Snyk on skills.sh rate it high or critical risk for remote instruction execution, indirect prompt injection, external downloads, and a persistent local cache. Those findings are accurate and expected for what this skill does. Only use it with sources you trust, and only in environments where a misbehaving skill cannot reach secrets or production systems.
 
 ## Usage
 
@@ -30,8 +30,11 @@ npx skills add amitse/skills
 /use-skill matt grill-me
 /use-skill pstack unslop
 /use-skill https://skills.sh/addyosmani/agent-skills/debugging-and-error-recovery
+/use-skill --trust matt grill-me
 ```
 
-When a request does not match a keyword in the `Sources` table or a pasted URL, `use-skill` searches skills.sh with `npx skills find` and asks you to confirm the repository before fetching it.
+By default, `use-skill` asks an independent read-only subagent to review the matched skill and referenced repository files as untrusted data. It presents the review and asks you to approve the exact commit before following its instructions. If a separate reviewer is unavailable, it stops for you to review the commit yourself. The review runs every time, is advisory, and may miss malicious behavior. A leading `--trust` explicitly skips review and approval.
 
-Each run resets `~/.agent-skills-cache/<owner>/<repo>` to the remote `HEAD` with `git fetch`, `git reset --hard`, and `git clean -fd` before reading any skill. Downloaded skill files stay in that cache directory.
+When a request does not match a keyword in the `Sources` table or a pasted URL, search [skills.sh](https://skills.sh/) and provide a repo or skill URL; `use-skill` does not run `npx skills find`.
+
+Each run resets `~/.agent-skills-cache/<owner>/<repo>` to the requested ref with `git fetch`, `git reset --hard`, and `git clean -fd` before reading any skill. Downloaded skill files stay in that cache directory.
