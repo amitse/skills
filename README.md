@@ -15,7 +15,7 @@
 ## Why use-skill
 
 - **Nothing to install or update.** Each call pulls the skill's latest commit through `npx skills use`, so there is no pile of installed skills going stale.
-- **Short names for favorite sources.** Type `matt`, `pstack`, `addy`, or `!algo` instead of a repo path. See the [Sources table](./skills/use-skill/SKILL.md#sources).
+- **Short names for favorite sources.** Type `matt`, `pstack`, `addy`, or `!algo` instead of a repo path, or add your own with `/use-skill add`. See the [Sources table](./skills/use-skill/SKILL.md#sources).
 - **Reviewed before it runs.** A read-only subagent checks the fetched files for prompt injection, hidden commands, and secret access. You approve once per call, with any skills.sh audit findings in the same prompt.
 - **Keeps working when npm does not.** If the `skills` CLI or the npm registry is unreachable, it falls back to a plain git checkout.
 - **Agent-agnostic.** Plain `SKILL.md` files guided by `AGENTS.md`, with no tool-specific config folders.
@@ -57,7 +57,16 @@ If `npx` or the `skills` CLI is unavailable, the npm registry cannot be reached,
 
 ## Add a source
 
-Want a shortcut for a skill repo you use often? Open a pull request that adds a row to the [Sources table](./skills/use-skill/SKILL.md#sources).
+Add your own shortcut for a skill repo you use often:
+
+```text
+/use-skill add work, acme acme-corp/agent-skills
+/use-skill work code-review
+```
+
+`add` writes the row to `~/.config/use-skill/sources.md` (`%USERPROFILE%\.config\use-skill\sources.md` on Windows) and runs nothing. You can also edit that file by hand; it uses the same `| Keywords | Source |` table as the built-in [Sources table](./skills/use-skill/SKILL.md#sources). Your keywords are checked first, so they override a built-in keyword with the same name, and `npx skills update` never touches them.
+
+To share a shortcut with everyone, open a pull request that adds a row to the built-in Sources table.
 
 ## License
 
