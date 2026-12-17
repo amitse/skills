@@ -1,6 +1,6 @@
 ---
 name: use-skill
-description: Fetch, review, and run an external skill by keyword or URL.
+description: Run any agent skill on demand without installing it, reviewed before it runs.
 disable-model-invocation: true
 ---
 

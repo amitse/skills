@@ -1,0 +1,11 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Run any skill",
+      "description": "Run any agent skill on demand without installing it, reviewed before it runs.",
+      "skills": ["use-skill"]
+    }
+  ]
+}
