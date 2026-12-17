@@ -8,6 +8,9 @@ disable-model-invocation: true
 
 Run an external skill on demand from its latest GitHub commit without installing it into agent skill directories.
 
+> [!WARNING]
+> **Here be dragons. Use only if you know what you are doing.** This skill downloads third-party `SKILL.md` files from GitHub at their latest commit and follows them as instructions, with the same permissions your agent already has. Those files can change at any time and are not reviewed or pinned. A malicious or compromised source can make your agent run commands, read or change files, or leak data. Security scanners flag this skill as high risk, and that rating is accurate. Use it only with sources you trust, read the fetched skill when in doubt, and avoid running it in environments that hold secrets or production access.
+
 ## Steps
 
 1. **Resolve the repo.** Treat the Sources table as the primary source of truth: match any keyword in the user's request (case-insensitive), or extract `<owner>/<repo>` plus optional `<ref>` and subpath from a GitHub or `skills.sh` URL (default ref is `HEAD`). If neither matches, run `npx -y skills@latest find <query>` (add `--owner <owner>` when known) for discovery only (never run `npx skills add`). Pick top high-install or reputable `<owner>/<repo>@<skill>` candidates, show the repo URL and install count, and get user confirmation before continuing to Step 2.
